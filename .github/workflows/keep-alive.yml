@@ -1,0 +1,27 @@
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # daily, 06:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/keep-alive.yml"]
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one row from the database
+        env:
+          # Publishable (public) key only. Never put the service_role key here.
+          SUPABASE_KEY: sb_publishable_zaFIX1_KmXt7LJnaGZpmjQ_7uBg3EkY
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            --output /dev/null \
+            --header "apikey: $SUPABASE_KEY" \
+            "https://igtgqlhuumfqxtbzgnuq.supabase.co/rest/v1/categories?select=*&limit=1"
+          echo "Supabase responded successfully"
