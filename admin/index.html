@@ -107,6 +107,26 @@ body{background:var(--bg);color:var(--ink)}.app-wrap{background:var(--bg);min-he
 @media(max-width:900px){.sidebar{width:100%;flex-basis:auto}.pos-layout{grid-template-columns:1fr}main{padding:14px}}
 @media(max-width:600px){.topbar{padding:10px 12px}main{padding:12px}.dashboard-banner{padding:18px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px}.kpi b{font-size:18px}}
 
+
+/* POS screen layout refinement */
+.pos-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:18px;align-items:start}
+.pos-layout>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pos-layout .card{margin:0;min-width:0}
+#posCart{min-width:560px}
+#posCartEmpty{padding:12px;text-align:center;background:#fafafa;border:1px dashed #ddd;border-radius:10px}
+#posResults .res{padding:12px;border-radius:10px}
+#posSellBtn{border-radius:12px;font-weight:800;letter-spacing:.1px}
+#shiftBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-right:4px solid #dc2626}
+#posTotal{font-size:30px;font-weight:900;color:#dc2626}
+#posPayInfo{padding:8px 10px;background:#f8f8f8;border-radius:8px}
+.dashboard-banner{min-height:126px}
+#dbKpis .kpi{position:relative;overflow:hidden}
+#dbKpis .kpi:after{content:'';position:absolute;right:0;top:0;bottom:0;width:4px;background:#dc2626}
+#dbDaily .bar .tr{height:17px;border-radius:20px;background:#f1f1f1}
+#dbDaily .bar .fl{border-radius:20px;background:linear-gradient(90deg,#ef4444,#b91c1c)}
+@media(max-width:1050px){.pos-layout{grid-template-columns:minmax(0,1fr)}#posCart{min-width:500px}}
+@media(max-width:600px){.pos-layout{display:grid;grid-template-columns:minmax(0,1fr)}#posCart{min-width:480px}.pos-layout .card{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -790,8 +810,8 @@ function lineTotal(l) {
 function renderPos() {
   $('tabContent').innerHTML = `
   <div class="card" id="shiftBar"></div>
-  <div class="row left pos-layout" style="align-items:flex-start;gap:14px">
-    <div style="flex:1;min-width:300px">
+  <div class="pos-layout">
+    <div>
       <div class="card">
         <h2 style="margin-top:0">إضافة منتج</h2>
         <input id="posScan" class="inp w" placeholder="امسح الباركود أو اكتب الاسم ثم Enter" oninput="posSearch()" onkeydown="posScanKey(event)">
@@ -803,7 +823,7 @@ function renderPos() {
         <p class="muted" id="posCartEmpty">السلة فاضية</p>
       </div>
     </div>
-    <div style="flex:1;min-width:300px">
+    <div>
       <div class="card">
         <h2 style="margin-top:0">خصم الفاتورة والكوبون</h2>
         <select id="posInvType" class="inp" onchange="posTotals()"><option value="percent">%</option><option value="fixed">ج.م</option></select>
