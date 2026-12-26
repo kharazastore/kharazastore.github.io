@@ -143,6 +143,70 @@ main{padding:15px 12px}.store-hero{min-height:275px;padding:25px 22px;grid-templ
 .checkout-side .custom-summary{background:#fff;padding:8px;border-radius:8px}
 @media(max-width:760px){.checkout-shell{grid-template-columns:1fr}.checkout-side{position:static;order:-1}.checkout-main,.checkout-side{padding:16px;border-radius:16px}.checkout-main .fields{grid-template-columns:1fr}.checkout-main .fields label[style*="grid-column"]{grid-column:auto!important}}
 #checkout,#orderForm{border:1px solid #eee2e8;border-radius:20px;background:linear-gradient(180deg,#fff 0%,#fffafb 100%);box-shadow:0 10px 28px rgba(74,32,48,.055);padding:22px}#checkout h2,#orderForm h2{font-size:21px;color:#51283d;padding-bottom:11px;border-bottom:1px solid #f0e5ea}#orderForm .fields{gap:15px}#orderForm .fields label{font-weight:700;color:#51444a}#orderForm .fields input,#orderForm .fields textarea{margin-top:7px;border:1px solid #eadde2;border-radius:12px;padding:13px;background:#fff}#orderForm .pay{gap:10px}#orderForm .pay label{border:1px solid #eadde2;background:#fff;border-radius:12px;padding:12px 14px}#orderForm .send{border-radius:13px;background:linear-gradient(110deg,#702747,#a34b6c);box-shadow:0 7px 18px #70274725}#orderForm #done{border:1px solid #b9e6c9}@media(max-width:600px){#checkout,#orderForm{padding:16px;border-radius:16px}#orderForm .fields{gap:11px}}
+
+/* KHARAZA premium checkout finish */
+#orderForm.checkout-shell{margin:30px 0 54px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(285px,.8fr);gap:20px;align-items:start;direction:rtl}
+#orderForm .checkout-main,#orderForm .checkout-side{background:#fff;border:1px solid #eadde3;border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 16px 44px rgba(75,31,52,.075)}
+#orderForm .checkout-brandbar{display:flex;align-items:center;gap:15px;padding-bottom:22px}
+#orderForm .checkout-brandmark{width:58px;height:58px;flex:0 0 58px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#f6e5ec,#e9c6d5);color:#702747;font-size:34px;font-weight:900;box-shadow:inset 0 1px #fff}
+#orderForm .checkout-overline{display:block;color:#b17b92;font-size:9px;font-weight:900;letter-spacing:2px}
+#orderForm .checkout-brandbar h2{border:0;padding:0;margin:3px 0 4px;font-size:25px;color:#482338}
+#orderForm .checkout-brandbar p{margin:0;color:#8b7b83;font-size:12px}
+#orderForm .checkout-progress{display:flex;align-items:center;gap:9px;padding:13px 15px;margin-bottom:8px;border-radius:14px;background:#fbf6f8;color:#9a8991;font-size:11px;font-weight:700}
+#orderForm .checkout-progress span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#orderForm .checkout-progress b{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#eee5e9;color:#8c7580;font-size:10px}
+#orderForm .checkout-progress .is-active{color:#702747}
+#orderForm .checkout-progress .is-active b{background:#702747;color:#fff}
+#orderForm .checkout-progress i{height:1px;background:#e7d8df;flex:1;min-width:8px}
+#orderForm .checkout-group{padding:22px 0;border-top:1px solid #f1e8ec;margin:0}
+#orderForm .checkout-section-title{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+#orderForm .checkout-section-title>span{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f8edf2;color:#702747;font-size:11px;font-weight:900}
+#orderForm .checkout-section-title h3{font-size:15px;color:#51283d;margin:0 0 4px}
+#orderForm .checkout-section-title p{font-size:11px;color:#968790;margin:0}
+#orderForm .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#orderForm .fields label{font-size:12px;font-weight:800;color:#584651}
+#orderForm .fields input,#orderForm .fields textarea{width:100%;margin-top:7px;border:1px solid #eadde3;border-radius:12px;padding:13px;background:#fdfbfc;color:#34232c;font:inherit;font-size:13px;transition:border-color .18s,box-shadow .18s}
+#orderForm .fields input:focus,#orderForm .fields textarea:focus,#orderForm .checkout-coupon input:focus{outline:0;border-color:#a34b6c;box-shadow:0 0 0 3px #a34b6c18;background:#fff}
+#orderForm .fields .checkout-full{grid-column:1/-1}
+#orderForm .checkout-optional{font-size:10px;color:#a8959e;font-weight:500;margin-right:5px}
+#orderForm .pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#orderForm .pay label{min-height:50px;display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #eadde3;border-radius:12px;background:#fdfbfc;color:#55434d;font-size:12px;font-weight:700;transition:.18s}
+#orderForm .pay label:has(input:checked){border-color:#8b2252;background:#fbf0f5;color:#702747;box-shadow:0 0 0 2px #8b225210}
+#orderForm .pay input{accent-color:#702747}
+#orderForm .checkout-coupon{display:flex;gap:9px}
+#orderForm .checkout-coupon input{min-width:0;flex:1;border:1px solid #eadde3;border-radius:12px;padding:12px;font:inherit;background:#fdfbfc}
+#orderForm .checkout-coupon .add{padding:0 17px;background:#f8edf2;color:#702747;border:1px solid #ecd8e1;font-size:12px;font-weight:800}
+#orderForm .send{display:flex;align-items:center;justify-content:space-between;padding:16px 19px;margin-top:7px;background:linear-gradient(110deg,#512238,#873653 70%,#a34b6c);border-radius:14px;box-shadow:0 9px 22px #70274728;font-size:15px}
+#orderForm .send:disabled{background:#cfc7cb;box-shadow:none}
+#orderForm .checkout-secure{text-align:center;color:#968790;font-size:10px;line-height:1.8;margin:10px 0 0}
+#orderForm .checkout-side{position:sticky;top:18px;background:linear-gradient(155deg,#fff 0%,#fff9fb 100%)}
+#orderForm .summary-top{display:flex;align-items:center;gap:11px;padding-bottom:16px;border-bottom:1px solid #f0e5ea}
+#orderForm .summary-icon{width:40px;height:40px;border-radius:13px;background:#f5e5ec;color:#873653;display:grid;place-items:center;font-size:20px}
+#orderForm .summary-top h3{margin:3px 0 0;color:#51283d;font-size:17px}
+#orderForm #checkoutOrderLines{padding:8px 0}
+#orderForm #checkoutOrderLines .line{border-bottom:1px solid #f2e9ed;padding:12px 2px;font-size:12px}
+#orderForm .summary-total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:17px 0;border-top:1px dashed #e6d6de;color:#725d68;font-size:12px;font-weight:700}
+#orderForm .summary-total strong{color:#702747;font-size:22px;white-space:nowrap}
+#orderForm .summary-total small{font-size:11px}
+#orderForm .checkout-side-note{display:flex;flex-direction:column;gap:5px;background:#f8eff3;border:1px solid #f0e2e8;border-radius:13px;padding:13px;color:#806b76;font-size:11px;line-height:1.8}
+#orderForm .checkout-side-note b{color:#702747;font-size:12px}
+#orderForm .checkout-trust{margin-top:13px;color:#8b7b83;font-size:10px}
+#orderForm .checkout-trust span{color:#16834c;font-weight:900;margin-left:5px}
+#checkout{margin-top:22px}
+@media(max-width:760px){
+ #orderForm.checkout-shell{grid-template-columns:1fr;gap:13px;margin:22px 0 38px}
+ #orderForm .checkout-side{position:static;order:-1}
+ #orderForm .checkout-main,#orderForm .checkout-side{padding:17px;border-radius:18px}
+ #orderForm .checkout-brandmark{width:48px;height:48px;flex-basis:48px;border-radius:15px;font-size:29px}
+ #orderForm .checkout-brandbar h2{font-size:21px}
+ #orderForm .checkout-progress{gap:6px;padding:11px 9px;font-size:10px}
+ #orderForm .checkout-progress span{gap:4px}
+ #orderForm .fields{grid-template-columns:1fr}
+ #orderForm .fields .checkout-full{grid-column:auto}
+ #orderForm .pay{grid-template-columns:1fr 1fr}
+}
+@media(max-width:390px){#orderForm .pay{grid-template-columns:1fr}#orderForm .checkout-progress{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -176,19 +240,26 @@ main{padding:15px 12px}.store-hero{min-height:275px;padding:25px 22px;grid-templ
 
   <section id="orderForm" class="checkout-shell">
     <div class="checkout-main">
-      <div class="checkout-head"><span class="checkout-step">01</span><div><h2>إتمام الطلب</h2><p>بياناتك بتساعدنا نوصل طلبك بشكل صحيح.</p></div></div>
-      <div class="checkout-group"><h3>بيانات العميل والتوصيل</h3><div class="fields">
-        <label>الاسم بالكامل *<input id="cName" placeholder="اكتبي اسمك"></label>
-        <label>رقم الموبايل *<input id="cPhone" placeholder="01xxxxxxxxx" inputmode="tel"></label>
-        <label style="grid-column:1/-1">عنوان التوصيل بالتفصيل *<textarea id="cAddr" rows="3" placeholder="المحافظة، المنطقة، الشارع، رقم العمارة وأقرب علامة مميزة"></textarea></label>
-        <label style="grid-column:1/-1">ملاحظات للطلب (اختياري)<input id="cNote" placeholder="أي تفاصيل إضافية تحبي توضحيها"></label>
+      <div class="checkout-brandbar"><span class="checkout-brandmark">خ</span><div><span class="checkout-overline">KHARAZA STORE · CHECKOUT</span><h2>إتمام طلبك</h2><p>باقي خطوة بسيطة وتفاصيلك هتوصلنا بأمان.</p></div></div>
+      <div class="checkout-progress" aria-label="خطوات إتمام الطلب"><span class="is-active"><b>1</b> بياناتك</span><i></i><span class="is-active"><b>2</b> الدفع</span><i></i><span><b>3</b> التأكيد</span></div>
+      <div class="checkout-group"><div class="checkout-section-title"><span>01</span><div><h3>بيانات العميل والتوصيل</h3><p>اكتب بيانات صحيحة علشان نقدر نتواصل معاك.</p></div></div><div class="fields">
+        <label>الاسم بالكامل *<input id="cName" placeholder="اكتب اسمك بالكامل" autocomplete="name"></label>
+        <label>رقم الموبايل *<input id="cPhone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel"></label>
+        <label class="checkout-full">عنوان التوصيل بالتفصيل *<textarea id="cAddr" rows="3" placeholder="المحافظة، المنطقة، الشارع، رقم العمارة وأقرب علامة مميزة" autocomplete="street-address"></textarea></label>
+        <label class="checkout-full">ملاحظات للطلب <span class="checkout-optional">اختياري</span><input id="cNote" placeholder="أي تفاصيل إضافية تحب توضحها"></label>
       </div></div>
-      <div class="checkout-group"><h3>طريقة الدفع</h3><div class="pay" id="payOpts"></div><div id="payInfo" class="info hidden"></div></div>
-      <div class="checkout-group"><h3>كود الخصم</h3><div class="checkout-coupon"><input id="cCoupon" placeholder="اكتبي كود الخصم"><button type="button" class="add" onclick="applyCoupon()">تطبيق</button></div><div id="couponMsg" class="muted" style="margin-top:7px"></div></div>
-      <button class="send" id="sendBtn" onclick="sendOrder()" disabled>تأكيد الطلب</button>
-      <p class="muted" style="text-align:center;line-height:1.8">بعد التأكيد هيتسجل طلبك، وهيتفتح واتساب برسالة فيها كل التفاصيل.</p><div id="done" class="done hidden"></div>
+      <div class="checkout-group"><div class="checkout-section-title"><span>02</span><div><h3>اختار طريقة الدفع</h3><p>طرق الدفع المتاحة لطلبك.</p></div></div><div class="pay" id="payOpts"></div><div id="payInfo" class="info hidden"></div></div>
+      <div class="checkout-group"><div class="checkout-section-title"><span>03</span><div><h3>عندك كود خصم؟</h3><p>اكتبه هنا قبل تأكيد الطلب.</p></div></div><div class="checkout-coupon"><input id="cCoupon" placeholder="كود الخصم"><button type="button" class="add" onclick="applyCoupon()">تطبيق الكود</button></div><div id="couponMsg" class="muted" style="margin-top:8px"></div></div>
+      <button class="send" id="sendBtn" onclick="sendOrder()" disabled><span>تأكيد الطلب</span><span aria-hidden="true">←</span></button>
+      <p class="checkout-secure">بمجرد التأكيد، هيتسجل طلبك وهيتفتح واتساب برسالة فيها التفاصيل.</p><div id="done" class="done hidden"></div>
     </div>
-    <aside class="checkout-side"><h3>ملخص مشترياتك</h3><div id="checkoutOrderLines"><p class="muted">تفاصيل المنتجات هتظهر هنا.</p></div><div class="tot">الإجمالي النهائي: <span id="checkoutFinalTotal">0.00</span> ج.م</div><div class="checkout-side-note">راجعي موديل الموبايل ولون قاعدة الجراب وأي اسم مضاف قبل تأكيد الطلب.</div></aside>
+    <aside class="checkout-side">
+      <div class="summary-top"><span class="summary-icon">✦</span><div><span class="checkout-overline">YOUR ORDER</span><h3>ملخص طلبك</h3></div></div>
+      <div id="checkoutOrderLines"><p class="muted">تفاصيل المنتجات هتظهر هنا.</p></div>
+      <div class="summary-total"><span>الإجمالي النهائي</span><strong><b id="checkoutFinalTotal">0.00</b> <small>ج.م</small></strong></div>
+      <div class="checkout-side-note"><b>تفاصيلك تهمنا</b><span>راجِع المنتجات والكميات وتفاصيل التخصيص قبل تأكيد الطلب.</span></div>
+      <div class="checkout-trust"><span>✓</span> مراجعة تفاصيل الطلب قبل التجهيز</div>
+    </aside>
   </section>
 <div id="caseDesigner" class="designer-backdrop hidden" role="dialog" aria-modal="true"><section class="designer-panel"><button type="button" class="designer-close" onclick="closeCaseDesigner()">×</button><span class="designer-kicker">KHARAZA · MADE FOR YOU</span><h2>صمّمي جرابك الخاص</h2><p>اختاري تفاصيل جرابك، وهنجهزه مخصوص ليكي.</p><div id="designerProduct" class="designer-product"></div><div class="designer-fields"><label>موديل الموبايل *<input id="customPhone" placeholder="مثال: OPPO A18 أو iPhone 13"></label><label>لون قاعدة الجراب *<select id="customBase"><option value="">اختاري اللون</option><option>شفاف</option><option>أبيض</option><option>أسود</option><option>وردي فاتح</option><option>بيج</option><option>لون آخر - نتفق عليه</option></select></label><label>اللولي<input value="أبيض فقط" disabled></label><label>كثافة اللولي<input value="متوسط" disabled></label><label class="designer-wide">اسم أو حرف (اختياري)<input id="customName" maxlength="20"></label></div><div class="designer-note">هنراجع موديل الموبايل والتفاصيل قبل التصنيع.</div><button class="designer-submit" onclick="addCustomCaseToCart()">تأكيد التصميم وإضافته للسلة</button></section></div></main>
 
