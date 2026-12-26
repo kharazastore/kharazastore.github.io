@@ -202,6 +202,7 @@ const TABS = [
   { id: 'suppliers', label: 'الموردين والمشتريات', roles: ['manager'] },
   { id: 'reports',   label: 'الداش بورد',          roles: ['manager'] },
   { id: 'payments',  label: 'أرقام الدفع',         roles: ['manager'] },
+  { id: 'storeSettings', label: 'إعدادات المتجر', roles: ['manager'] },
     { id: 'shifts', label: 'الورديات', roles: ['manager'] },
     { id: 'orders', label: 'طلبات المتجر', roles: ['manager'] },
   { id: 'coupons',   label: 'الكوبونات',           roles: ['manager'] },
@@ -298,7 +299,7 @@ function openTab(id) {
   say('globalMsg', '');
   const renderers = {
     pos: renderPos, products: renderProducts, customers: renderCustomers,
-    suppliers: renderSuppliers, reports: renderReports, shifts: renderShifts, orders: renderOrders, payments: renderPayments, coupons: renderCoupons, categories: renderCategories
+    suppliers: renderSuppliers, reports: renderReports, shifts: renderShifts, orders: renderOrders, payments: renderPayments, storeSettings: renderStoreSettings, coupons: renderCoupons, categories: renderCategories
   };
   if (renderers[id]) renderers[id]();
   else $('tabContent').innerHTML = `<div class="card"><h2 style="margin-top:0">${esc(tab.label)}</h2><p class="muted">هيتبني في الخطوة الجاية.</p></div>`;
@@ -1407,6 +1408,32 @@ async function savePayments() {
   if (error) { say('pyMsg', 'حصلت مشكلة: ' + error.message); return; }
   payCfg = value;
   say('pyMsg', 'تم الحفظ', true);
+}
+
+
+/* ================= إعدادات تجربة الشراء بالمتجر ================= */
+async function renderStoreSettings() {
+  $('tabContent').innerHTML = `
+  <div class="card" style="max-width:760px">
+    <div class="muted">إعدادات واجهة المتجر</div>
+    <h2 style="margin:6px 0 14px">طريقة شراء جرابات اللولي</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px;border:1px solid var(--line);border-radius:14px;background:#f9fafb">
+      <div><b style="font-size:16px">الشراء المخصص للجراب</b><div class="muted" style="margin-top:5px">عند التشغيل يظهر نموذج اختيار موديل الموبايل ولون القاعدة والاسم أو الحرف.</div></div>
+      <label style="display:flex;align-items:center;gap:9px;font-weight:700"><input id="customCaseToggle" type="checkbox" style="width:22px;height:22px"> تشغيل</label>
+    </div>
+    <p class="muted">عند الإيقاف يرجع زر الجراب إلى الشراء العادي. اللولي أبيض والكثافة متوسطة في وضع التخصيص.</p>
+    <button class="btn4" onclick="saveStoreSettings()">حفظ إعدادات المتجر</button>
+    <div class="msg" id="storeSettingsMsg"></div>
+  </div>`;
+  const {data,error}=await sb.from('settings').select('value').eq('key','store_options').maybeSingle();
+  if(error){say('storeSettingsMsg','تعذّر تحميل الإعدادات: '+error.message);return;}
+  $('customCaseToggle').checked=!data || !data.value || data.value.custom_case_enabled!==false;
+}
+async function saveStoreSettings(){
+  const value={custom_case_enabled:$('customCaseToggle').checked};
+  const {error}=await sb.from('settings').upsert({key:'store_options',value});
+  if(error){say('storeSettingsMsg','فشل الحفظ: '+error.message);return;}
+  say('storeSettingsMsg',value.custom_case_enabled?'تم تشغيل الشراء المخصص.':'تم إيقاف الشراء المخصص والعودة للشراء العادي.',true);
 }
 
 async function applyVisaSetting() {
