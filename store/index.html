@@ -45,6 +45,42 @@
   footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
   .noimg{width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;padding:24px}
   .noimg img{width:100%;height:100%;object-fit:contain}
+
+/* KHARAZA STORE refreshed storefront UI */
+:root{--bg:#f6f6f7;--card:#fff;--ink:#171717;--muted:#777;--brand:#c91f2b;--brand-dark:#a91621;--line:#e9e9eb;--wa:#159b55}
+body{background:var(--bg);color:var(--ink)}
+header{background:#080808;padding:13px 18px;display:flex;align-items:center;justify-content:center;min-height:82px;border-bottom:3px solid var(--brand)}
+header img{width:min(250px,68%);max-height:62px;object-fit:contain}
+main{max-width:1240px;padding:22px 20px}
+.store-hero{background:#090909;color:#fff;border-radius:18px;padding:24px 26px;margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 5px 16px rgba(0,0,0,.08)}
+.store-hero h1{font-size:clamp(21px,3vw,30px);margin:0 0 8px;color:#fff}
+.store-hero p{margin:0;color:#bdbdbd;font-size:14px}
+.store-hero strong{color:#f87171}
+.bar{position:sticky;top:8px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px;margin:0 0 18px;box-shadow:0 4px 14px rgba(0,0,0,.045)}
+.bar input,.bar select{border-color:#e5e5e7;background:#fafafa}
+.cartBtn{background:var(--brand);border-radius:11px;white-space:nowrap;transition:.15s}
+.cartBtn:hover,.order:hover{background:var(--brand-dark)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:17px}
+.prod{border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px rgba(0,0,0,.035);transition:transform .18s,box-shadow .18s}
+.prod:hover{transform:translateY(-3px);box-shadow:0 9px 24px rgba(0,0,0,.08)}
+.media{height:250px;background:#f1f1f2;padding:10px}
+.media img{border-radius:10px}
+.pbody{padding:15px;gap:8px}
+.pname{font-size:15px;line-height:1.6;min-height:46px}
+.pmeta{min-height:18px}
+.pprice{color:var(--brand);font-size:19px}
+.order{background:var(--brand);border-radius:10px}
+.add{border-color:#e7b7bb;color:var(--brand);border-radius:10px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.035);margin-top:18px}
+h2{font-size:19px}
+.line{padding:12px 0}
+.qty button{background:#f3f3f4;border:1px solid #e6e6e8}
+.tot{color:var(--brand);padding-top:8px}
+.pay label{background:#fafafa;border-radius:11px}
+.send{background:var(--wa);border-radius:12px}
+footer{background:#101010;color:#aaa;margin-top:28px;padding:25px}
+@media(max-width:650px){header{min-height:68px;padding:10px}.store-hero{padding:19px;border-radius:14px}main{padding:14px 12px}.bar{top:4px;gap:8px}.bar input{max-width:none!important;flex:1 1 100%}.bar select{max-width:none!important;flex:1 1 55%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.media{height:175px;padding:6px}.pbody{padding:10px}.pname{font-size:13px;min-height:42px}.pprice{font-size:16px}.order,.add{font-size:13px;padding:9px 6px}.card{padding:14px}.fields{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -52,6 +88,7 @@
 <header><a href="../"><img src="../logo.jpg" alt="خرزه"></a></header>
 
 <main>
+  <section class="store-hero"><div><h1>أهلاً بيك في خرزه ستور</h1><p>اكتشف إكسسواراتك ومنتجاتك المفضلة — <strong>اطلب بسهولة وأمان</strong>.</p></div><div style="font-size:13px;color:#bbb">تسوقك أسهل مع خرزه</div></section>
   <div class="bar">
     <input id="search" placeholder="ابحث عن منتج" style="max-width:260px" oninput="renderProducts()"><select id="catFilter" style="max-width:240px" onchange="renderProducts()"><option value="">كل الفئات</option></select>
     <button class="cartBtn" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">السلة (<span id="cartCount">0</span>)</button>
