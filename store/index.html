@@ -115,7 +115,7 @@ footer{background:#271720;color:#d5c4cc;padding:30px;margin-top:45px}
 @media(max-width:700px){.site-header{height:66px;padding:0 13px;gap:8px}.store-brand img{width:105px}.store-nav{gap:10px}.store-nav a{font-size:11px}.header-cart{font-size:11px;padding:9px 11px}.header-cart span{min-width:19px;height:19px}
 main{padding:15px 12px}.store-hero{min-height:275px;padding:25px 22px;grid-template-columns:1fr .5fr;border-radius:18px}.store-hero h1{font-size:27px}.store-hero p{font-size:12px}.hero-art{height:160px}.hero-orbit{width:150px;height:150px}.orbit-two{width:112px;height:112px}.hero-monogram{width:80px;height:80px;font-size:45px;border-radius:25px}.hero-caption{font-size:9px;text-align:center}.benefit-strip{padding:13px 7px;margin-bottom:32px}.benefit-strip b{font-size:11px}.benefit-strip span{font-size:9px}.section-heading h2{font-size:22px}.section-heading p{font-size:11px}.bar{flex-wrap:wrap}.search-wrap{flex-basis:100%;height:46px}.bar select{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.media{height:170px;padding:7px}.pbody{padding:10px}.pname{font-size:12px;min-height:42px}.pprice{font-size:16px}.order,.add{font-size:12px;padding:9px 5px}.card{padding:13px}.fields{grid-template-columns:1fr}}
 
-</style>
+.designer-backdrop{position:fixed;inset:0;z-index:1100;background:#21121dcc;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}.designer-backdrop.hidden{display:none}.designer-panel{position:relative;width:min(620px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:22px;padding:26px}.designer-close{position:absolute;left:15px;top:13px;border:0;border-radius:50%;width:36px;height:36px;font-size:24px}.designer-kicker{font-size:10px;letter-spacing:2px;color:#a34b6c;font-weight:900}.designer-panel h2{font-size:24px;margin:9px 0;color:#38212d}.designer-product{background:#fbf4f6;border:1px solid #f0e2e7;border-radius:12px;padding:13px;margin:15px 0;font-weight:800;color:#702747}.designer-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.designer-fields label{font-size:12px;font-weight:800}.designer-fields input,.designer-fields select{display:block;width:100%;margin-top:7px;border:1px solid #eadde2;border-radius:10px;padding:12px;background:#fff;font:inherit;font-size:13px}.designer-fields input:disabled{background:#f7f3f5;color:#702747;font-weight:800}.designer-wide{grid-column:1/-1}.designer-note{margin-top:14px;padding:12px;background:#fff8e9;color:#795d2a;border-radius:10px;font-size:12px}.designer-submit{width:100%;margin-top:14px;background:#702747;color:#fff;border:0;border-radius:11px;padding:14px;font:inherit;font-weight:900}.custom-summary{font-size:11px;color:#80566a;line-height:1.8;margin-top:5px}.checkout-intro{color:#837a78;font-size:13px}.checkout-block{border:1px solid #eee5e6;border-radius:14px;padding:15px;margin:14px 0;background:#fff}.checkout-block h3{font-size:15px;margin:0 0 12px;color:#702747}.line-custom{background:#fff9fb;border:1px solid #f1e1e8;border-radius:12px;padding:12px;margin:8px 0}@media(max-width:600px){.designer-panel{padding:22px 15px}.designer-fields{grid-template-columns:1fr}.designer-wide{grid-column:auto}}</style>
 </head>
 <body>
 
@@ -147,7 +147,7 @@ main{padding:15px 12px}.store-hero{min-height:275px;padding:25px 22px;grid-templ
   </section>
 
   <section class="card" id="orderForm">
-    <h2>بيانات الطلب</h2>
+    <h2>إتمام الطلب</h2><p class="checkout-intro">راجعي تفاصيل السلة، ثم أدخلي بيانات التوصيل واختاري طريقة الدفع.</p>
     <div class="fields">
       <label>الاسم *<input id="cName" placeholder="اسمك"></label>
       <label>رقم التليفون *<input id="cPhone" placeholder="01xxxxxxxxx" inputmode="tel"></label>
@@ -166,7 +166,7 @@ main{padding:15px 12px}.store-hero{min-height:275px;padding:25px 22px;grid-templ
     <p class="muted" style="text-align:center">هيتسجل طلبك، وهيتفتح الواتساب برسالة جاهزة. لو دفعت إلكترونياً، ابعت صورة الإيصال في نفس المحادثة.</p>
     <div id="done" class="done hidden"></div>
   </section>
-</main>
+<div id="caseDesigner" class="designer-backdrop hidden" role="dialog" aria-modal="true"><section class="designer-panel"><button type="button" class="designer-close" onclick="closeCaseDesigner()">×</button><span class="designer-kicker">KHARAZA · MADE FOR YOU</span><h2>صمّمي جرابك الخاص</h2><p>اختاري تفاصيل جرابك، وهنجهزه مخصوص ليكي.</p><div id="designerProduct" class="designer-product"></div><div class="designer-fields"><label>موديل الموبايل *<input id="customPhone" placeholder="مثال: OPPO A18 أو iPhone 13"></label><label>لون قاعدة الجراب *<select id="customBase"><option value="">اختاري اللون</option><option>شفاف</option><option>أبيض</option><option>أسود</option><option>وردي فاتح</option><option>بيج</option><option>لون آخر - نتفق عليه</option></select></label><label>اللولي<input value="أبيض فقط" disabled></label><label>كثافة اللولي<input value="متوسط" disabled></label><label class="designer-wide">اسم أو حرف (اختياري)<input id="customName" maxlength="20"></label></div><div class="designer-note">هنراجع موديل الموبايل والتفاصيل قبل التصنيع.</div><button class="designer-submit" onclick="addCustomCaseToCart()">تأكيد التصميم وإضافته للسلة</button></section></div></main>
 
 <footer>خرزه © <span id="year"></span></footer>
 
@@ -246,8 +246,8 @@ function renderProducts() {
         <div class="pname">${esc(p.name)}</div>
         <div class="pmeta">${esc([p.color, p.size, p.product_kind === 'case' ? 'موبايل: ' + (p.phone_model || '') : '', p.product_kind === 'case' ? (p.case_type || '') : ''].filter(Boolean).join(' · '))}</div>
         <div class="pprice">${fmt(p.price)} ${CURRENCY}</div>
-        <button class="order" ${out ? 'disabled' : ''} onclick="orderNow('${esc(p.id)}')">${out ? 'نفدت الكمية' : 'اطلب الان'}</button>
-        <button class="add" ${out || maxed ? 'disabled' : ''} onclick="addToCart('${esc(p.id)}')">${maxed ? 'وصلت للحد المتاح' : 'أضف للسلة بس'}</button>
+        <button class="order" ${out ? 'disabled' : ''} onclick="orderNow('${esc(p.id)}')">${out ? 'نفدت الكمية' : (p.product_kind === 'case' ? 'صمّمي جرابك' : 'اطلبي الآن')}</button>
+        ${p.product_kind === 'case' ? '<div class="pmeta">جراب مخصص · لولي أبيض · كثافة متوسطة</div>' : `<button class="add" ${out || maxed ? 'disabled' : ''} onclick="addToCart('${esc(p.id)}')">${maxed ? 'وصلت للحد المتاح' : 'أضف للسلة'}</button>`}
       </div>
     </div>`;
   }).join('') || '<p class="muted">مفيش منتجات في الفئة دي.</p>';
@@ -262,10 +262,28 @@ function addToCart(id) {
 
 function orderNow(id) {
   const p = findP(id); if (!p || (p.qty || 0) <= 0) return;
+  if (p.product_kind === 'case') { openCaseDesigner(id); return; }
   if (!cart.find(l => String(l.id) === String(id))) cart.push({ id: p.id, qty: 1 });
-  renderAll();
-  document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+  renderAll(); document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
   setTimeout(() => document.getElementById('cName').focus(), 500);
+}
+let designingCaseId=null;
+function openCaseDesigner(id) {
+ const p=findP(id); if(!p || (p.qty||0)<=0)return; designingCaseId=id;
+ document.getElementById('designerProduct').textContent=p.name+' · '+fmt(p.price)+' ج.م';
+ document.getElementById('customPhone').value=p.phone_model||'';
+ document.getElementById('customBase').value=''; document.getElementById('customName').value='';
+ document.getElementById('caseDesigner').classList.remove('hidden'); document.body.style.overflow='hidden';
+}
+function closeCaseDesigner(){document.getElementById('caseDesigner').classList.add('hidden');document.body.style.overflow='';designingCaseId=null}
+function addCustomCaseToCart(){
+ const p=findP(designingCaseId);if(!p)return;
+ const phone=document.getElementById('customPhone').value.trim(),base=document.getElementById('customBase').value;
+ if(!phone){alert('اكتبي موديل الموبايل الأول');return} if(!base){alert('اختاري لون قاعدة الجراب');return}
+ const customization={phone_model:phone,base_color:base,pearl_color:'أبيض',pearl_density:'متوسط',personalization:document.getElementById('customName').value.trim()};
+ const line=cart.find(l=>String(l.id)===String(p.id));
+ if(line)line.customization=customization;else cart.push({id:p.id,qty:1,customization});
+ closeCaseDesigner();renderAll();document.getElementById('checkout').scrollIntoView({behavior:'smooth'});
 }
 
 function changeQty(id, d) {
@@ -280,7 +298,8 @@ function changeQty(id, d) {
 function renderCart() {
   document.getElementById('cartLines').innerHTML = cart.map(l => {
     const p = findP(l.id); if (!p) return '';
-    return `<div class="line"><div><div>${esc(p.name)}</div><div class="muted">${fmt(p.price)} ${CURRENCY}</div></div>
+    const x=l.customization;
+    return `<div class="line ${x ? 'line-custom' : ''}"><div><div>${esc(p.name)}</div><div class="muted">${fmt(p.price)} ${CURRENCY}</div>${x ? `<div class="custom-summary">موديل: ${esc(x.phone_model)} · القاعدة: ${esc(x.base_color)} · لولي أبيض · كثافة متوسطة${x.personalization ? ' · الاسم/الحرف: '+esc(x.personalization) : ''}</div>` : ''}</div>
       <div class="qty"><button onclick="changeQty('${esc(l.id)}',-1)">−</button><span style="margin:0 8px">${l.qty}</span><button onclick="changeQty('${esc(l.id)}',1)">+</button></div>
       <div>${fmt(p.price * l.qty)}</div></div>`;
   }).join('');
@@ -336,7 +355,7 @@ async function sendOrder() {
   const code = 'KH' + Date.now().toString(36).toUpperCase().slice(-5);
   const payLabel = m === 'instapay' ? 'انستاباي' : m === 'vodafone' ? 'فودافون كاش' : m === 'visa' ? 'فيزا' : 'الدفع عند الاستلام';
   const total = finalTotal();
-  const items = cart.map(l => { const p = findP(l.id); return { id: p.id, name: p.name, color: p.color || '', phone_model: p.phone_model || '', case_type: p.case_type || '', qty: l.qty, price: p.price, lineTotal: p.price * l.qty }; });
+  const items = cart.map(l => { const p = findP(l.id); return { id: p.id, name: p.name, color: p.color || '', phone_model: l.customization?.phone_model || p.phone_model || '', case_type: p.case_type || '', customization: l.customization || null, qty: l.qty, price: p.price, lineTotal: p.price * l.qty }; });
   const { error } = await sb.from('web_orders').insert({ id: code, status: 'pending', name, phone, address: addr, note: note + (coupon ? ' | كوبون ' + coupon.code : ''), payment_method: m, items, total });
   if (error) {
     console.error(error);
@@ -344,7 +363,7 @@ async function sendOrder() {
     btn.disabled = false; btn.textContent = 'ابعت الطلب';
     return;
   }
-  const lines = items.map(i => `• ${i.name}${i.color ? ' - ' + i.color : ''} × ${i.qty} = ${fmt(i.lineTotal)} ${CURRENCY}`).join('\n');
+  const lines = items.map(i => { const x=i.customization; return `• ${i.name}${i.color ? ' - ' + i.color : ''} × ${i.qty} = ${fmt(i.lineTotal)} ${CURRENCY}${x ? '\n  تخصيص الجراب: موديل '+x.phone_model+' | لون القاعدة '+x.base_color+' | لولي أبيض | كثافة متوسطة'+(x.personalization ? ' | الاسم/الحرف '+x.personalization : '') : ''}`; }).join('\\n');
   const text = `طلب جديد من ${BRAND}\nرقم الطلب: ${code}\n\n${lines}\n\nالإجمالي: ${fmt(total)} ${CURRENCY}\nطريقة الدفع: ${payLabel}\n\nالاسم: ${name}\nالتليفون: ${phone}\nالعنوان: ${addr}${note ? '\nملاحظات: ' + note : ''}`;
   window.open(`https://wa.me/${payments.whatsapp}?text=${encodeURIComponent(text)}`, '_blank');
   const done = document.getElementById('done');
