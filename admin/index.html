@@ -262,7 +262,9 @@ async function startApp() {
   renderNav();
   $('loginView').classList.add('hidden');
   $('appView').classList.remove('hidden');
-  const first = TABS.find(t => t.roles.includes(profile.role));
+  // Managers land on the dashboard first; other roles land on their first permitted screen.
+  const first = (profile.role === 'manager' ? TABS.find(t => t.id === 'reports' && t.roles.includes(profile.role)) : null)
+    || TABS.find(t => t.roles.includes(profile.role));
   if (first) openTab(first.id);
 }
 
