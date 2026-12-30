@@ -127,6 +127,112 @@ body{background:var(--bg);color:var(--ink)}.app-wrap{background:var(--bg);min-he
 @media(max-width:1050px){.pos-layout{grid-template-columns:minmax(0,1fr)}#posCart{min-width:500px}}
 @media(max-width:600px){.pos-layout{display:grid;grid-template-columns:minmax(0,1fr)}#posCart{min-width:480px}.pos-layout .card{padding:12px}}
 
+
+/* KHARAZA 2026 admin visual refresh */
+:root{
+ --kh-brand:#861447;--kh-brand-deep:#5f0c32;--kh-rose:#f8e4ec;
+ --kh-rose-2:#fceef3;--kh-bg:#fff9fb;--kh-ink:#30232a;
+ --kh-muted:#887780;--kh-line:#f0dce4;--kh-shadow:0 8px 24px rgba(95,12,50,.07)
+}
+html{scroll-behavior:smooth}
+body{background:var(--kh-bg)!important;color:var(--kh-ink)!important}
+.app-wrap{background:linear-gradient(145deg,#fff9fb 0%,#f9f1f4 100%)!important}
+.sidebar{
+ background:linear-gradient(180deg,#6c1038 0%,#4e0b2b 100%)!important;
+ border:0!important;box-shadow:8px 0 28px rgba(77,9,42,.12)!important;
+ color:#fff;z-index:5
+}
+.brand{color:#fff!important;padding:8px 6px 18px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brand img{background:#fff;border-radius:16px;padding:8px;max-width:180px!important}
+#tabNav{padding:12px 2px;gap:7px}
+#tabNav button{
+ color:#f9eaf0!important;border:1px solid transparent!important;
+ border-radius:12px!important;padding:12px 13px!important;
+ font-weight:700;transition:all .18s ease
+}
+#tabNav button:hover{background:rgba(255,255,255,.12)!important;transform:translateX(-2px)}
+#tabNav button.active{
+ background:#f9e8ef!important;color:#74113d!important;
+ border-color:#f5cfdd!important;border-right:0!important;
+ box-shadow:0 5px 14px rgba(0,0,0,.12)
+}
+.logout{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important}
+.content{min-width:0}
+.topbar{
+ position:sticky;top:0;z-index:4;background:rgba(255,255,255,.94)!important;
+ backdrop-filter:blur(14px);border-bottom:1px solid var(--kh-line)!important;
+ box-shadow:0 3px 14px rgba(95,12,50,.035);padding:13px 22px!important
+}
+.user{color:var(--kh-brand-deep)!important;font-weight:800}
+.pos-btn,.btn,.btn2,.btn3,.btn4{
+ border-radius:11px!important;transition:transform .16s ease,box-shadow .16s ease,background .16s ease
+}
+.pos-btn{background:linear-gradient(135deg,#9b1b54,#6c1038)!important;box-shadow:0 5px 13px rgba(134,20,71,.2)}
+button:not(:disabled):hover{filter:brightness(.98)}
+main{padding:22px!important}
+#tabContent{min-width:0}
+.card,.kpi,.dashboard-banner{
+ border:1px solid var(--kh-line)!important;border-radius:18px!important;
+ box-shadow:var(--kh-shadow)!important;background:#fff!important
+}
+.card{padding:20px!important}
+.kpi{padding:18px!important;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 0 0 auto;width:4px;background:linear-gradient(#b72d68,#7a1242)}
+.kpi b{color:var(--kh-brand-deep)!important;font-weight:900}
+.kpi .muted,.muted{color:var(--kh-muted)}
+.dashboard-banner{
+ background:linear-gradient(115deg,#5d0d33,#9d245a)!important;color:#fff!important;
+ padding:24px!important;overflow:hidden;position:relative
+}
+.dashboard-banner .muted{color:#f4dce6!important}
+input,select,textarea{
+ border:1px solid #ead4de!important;border-radius:10px!important;
+ background:#fffdfd!important;color:var(--kh-ink)!important;
+ min-height:40px;outline:none;transition:border-color .15s,box-shadow .15s
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#b72d68!important;box-shadow:0 0 0 3px rgba(183,45,104,.1)!important
+}
+table{border-collapse:separate!important;border-spacing:0!important;width:100%}
+th{background:#fff1f6!important;color:#74113d!important;font-weight:800}
+td,th{border-bottom:1px solid #f1e2e8!important;padding:11px 10px!important}
+tr:hover td{background:#fffafd}
+.msg{border-radius:10px}
+#posCartEmpty{background:#fff7fa!important;border-color:#e8cbd8!important}
+#posTotal{color:var(--kh-brand)!important}
+#shiftBar{border-right-color:var(--kh-brand)!important;border-radius:12px}
+#posSellBtn{background:linear-gradient(135deg,#9b1b54,#6c1038)!important}
+#posResults .res{border:1px solid var(--kh-line);background:#fffafd;margin-bottom:7px}
+.login{
+ border:1px solid var(--kh-line)!important;border-radius:22px!important;
+ box-shadow:0 18px 55px rgba(95,12,50,.12)!important
+}
+@media(max-width:800px){
+ .app-wrap{flex-direction:column}
+ .sidebar{width:100%!important;flex:0 0 auto!important;height:auto!important;position:relative!important;padding:12px!important}
+ .brand{padding:2px 4px 10px;margin-bottom:8px!important}
+ .brand img{max-height:64px!important;width:auto!important}
+ #tabNav{display:flex;flex-direction:row!important;overflow-x:auto!important;gap:6px;padding:8px 0}
+ #tabNav button{white-space:nowrap;flex:0 0 auto}
+ .logout{width:100%}
+ .topbar{position:relative;padding:10px 12px!important}
+ main{padding:12px!important}
+ .card{padding:14px!important}
+}
+@media(max-width:600px){
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi{padding:12px!important}
+ .kpi b{font-size:18px!important}
+ .pos-layout{grid-template-columns:minmax(0,1fr)!important}
+ .pos-layout>div{min-width:0}
+ #posCart{min-width:0!important;overflow-x:auto}
+ #posCart table{min-width:460px}
+ #tabContent{overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
