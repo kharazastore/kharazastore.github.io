@@ -207,6 +207,52 @@ main{padding:15px 12px}.store-hero{min-height:275px;padding:25px 22px;grid-templ
 }
 @media(max-width:390px){#orderForm .pay{grid-template-columns:1fr}#orderForm .checkout-progress{font-size:9px}}
 
+
+/* KHARAZA 2026 storefront polish */
+:root{--bg:#faf6f7;--brand:#81314f;--brand-dark:#602139;--line:#eadfe3}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{background:radial-gradient(ellipse at 85% 0%,#f3e6eb 0,transparent 34%),#faf7f8;color:#30242a}
+.site-header{position:sticky;top:0;z-index:20;height:74px;padding-inline:max(18px,calc((100vw - 1280px)/2));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 5px 24px rgba(68,29,47,.055);border-bottom:1px solid #eee4e8}
+.store-brand img{width:145px}
+.store-nav a{font-size:13px;transition:color .18s}
+.header-cart{box-shadow:0 7px 18px #81314f24;transition:transform .18s,box-shadow .18s}
+.header-cart:hover{transform:translateY(-2px);box-shadow:0 10px 24px #81314f35}
+main{max-width:1280px}
+.store-hero{min-height:350px;margin-top:8px;border:1px solid #6f2947;background:radial-gradient(circle at 78% 30%,#a65d79 0,transparent 32%),linear-gradient(120deg,#281521,#54243b 58%,#793650);box-shadow:0 22px 55px rgba(76,31,51,.16)}
+.store-hero h1{letter-spacing:-1px}
+.hero-link{box-shadow:0 8px 24px #1c0d1630;transition:transform .18s}
+.hero-link:hover{transform:translateY(-2px)}
+.hero-monogram{box-shadow:0 22px 55px #1c0d1660,inset 0 1px #fff}
+.benefit-strip{box-shadow:0 8px 24px rgba(74,32,48,.035)}
+.section-heading{margin-top:8px}
+.section-heading h2{letter-spacing:-.5px}
+.search-wrap:focus-within,.bar select:focus{border-color:#b77a94;box-shadow:0 0 0 3px #81314f12;outline:0}
+.prod{overflow:hidden;border-color:#eee3e7;box-shadow:0 8px 24px rgba(74,32,48,.045)}
+.prod:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(74,32,48,.11)}
+.media{background:linear-gradient(145deg,#f8f0f3,#f1e7eb)}
+.media img{transition:transform .35s}
+.prod:hover .media img{transform:scale(1.035)}
+.order{box-shadow:0 6px 14px #81314f1c;transition:transform .18s,filter .18s}
+.order:hover{filter:brightness(.94);transform:translateY(-1px)}
+.add{transition:background .18s,color .18s}
+.add:hover{background:#fbf0f4}
+#checkout,#orderForm{scroll-margin-top:90px}
+#checkout{box-shadow:0 10px 30px rgba(74,32,48,.05)}
+#orderForm .checkout-main,#orderForm .checkout-side{box-shadow:0 14px 38px rgba(74,32,48,.065)}
+#orderForm .send{box-shadow:0 9px 22px #70274725}
+footer{letter-spacing:.2px}
+@media(max-width:700px){
+ .site-header{height:64px;padding:0 12px}
+ .store-brand img{width:100px}
+ .store-nav{gap:9px}
+ .store-nav a{font-size:10px}
+ .header-cart{padding:8px 10px}
+ .store-hero{min-height:265px;margin-top:4px;background:radial-gradient(circle at 82% 30%,#a65d79 0,transparent 38%),linear-gradient(120deg,#281521,#54243b 58%,#793650)}
+ .benefit-strip{border-radius:13px}
+ .prod{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
